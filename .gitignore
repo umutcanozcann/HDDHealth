@@ -4,6 +4,7 @@
 
 # Local release/installer packages and runtime data
 /dagitim/
+/kurulum/paket/
 *.user
 *.suo
 *.log
