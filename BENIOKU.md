@@ -93,10 +93,10 @@ Yeniden kurmak için aynı iki betik yeterlidir. **Kaldırmak** için `kaldir_yo
 
 | Harf | Model (iç disk) | Seri | Bağlantı | Sonuç |
 |---|---|---|---|---|
-| C: D: | [REDACTED] 2TB SSD | [REDACTED] | NVMe | İYİ: 49°C, aşınma %13, ortam hatası 0, yedek %100, 44.204 saat, güvensiz kapanma 385 |
-| **E:** | **WDC [REDACTED]** ([REDACTED], 4 TB, 2,5", 5400 rpm) | [REDACTED] | USB, `-d sat` | **DİKKAT: 197 Current Pending Sector = 7.** 5=0, 198=0, 199=0, sağlık testi GEÇTİ. 46°C, 34.362 saat, 193 Load Cycle 423.031 |
-| X: | WDC [REDACTED] ([REDACTED], 2 TB, 2,5", 4800 rpm) | [REDACTED] | USB, `-d sat` | İYİ: 5/197/198/199 hepsi 0, 37°C, 97 saat (yeni disk) |
-| G: | [REDACTED] | [REDACTED] | USB, NVMe köprüsü (`-d sntasmedia`) | İYİ: aşınma %4, ortam hatası 0, 3.724 saat |
+| C: D: | [REDACTED] 2TB SSD | (gizli) | NVMe | İYİ: 49°C, aşınma %13, ortam hatası 0, yedek %100, 44.204 saat, güvensiz kapanma 385 |
+| **E:** | **WDC [REDACTED]** ([REDACTED], 4 TB, 2,5", 5400 rpm) | (gizli) | USB, `-d sat` | **DİKKAT: 197 Current Pending Sector = 7.** 5=0, 198=0, 199=0, sağlık testi GEÇTİ. 46°C, 34.362 saat, 193 Load Cycle 423.031 |
+| X: | WDC [REDACTED] ([REDACTED], 2 TB, 2,5", 4800 rpm) | (gizli) | USB, `-d sat` | İYİ: 5/197/198/199 hepsi 0, 37°C, 97 saat (yeni disk) |
+| G: | [REDACTED] | (gizli) | USB, NVMe köprüsü (`-d sntasmedia`) | İYİ: aşınma %4, ortam hatası 0, 3.724 saat |
 | F: I: J: L: | [REDACTED] 3.0 (×3) / General UDisk | — | USB flash | SMART desteklenmiyor. I: ve J: yalnız SCSI genel durum biti veriyor; bu SMART sayılmaz. 24 saatte bir yeniden denenir, arada sorgulanmaz. |
 
 **E: hakkında:** Bekleyen 7 sektör, diskin okuyamadığı ve henüz yeniden atamadığı sektörlerdir. Olay günlüğünde de bu disk için 29.10.2026'da 3 adet `disk 7` ("bad block") kaydı var; bu kayıtlar olay anındaki disk numarası Partition/Diagnostic kaydıyla eşlenerek bulundu. E:'deki dosyalar okunurken bu sektörlere denk gelen dosyalarda okuma hatası çıkabilir. 197 artarsa ya da 5'e geçerse program KRİTİK uyarı verir.
