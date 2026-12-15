@@ -102,8 +102,8 @@ Yeniden kurmak için aynı iki betik yeterlidir. **Kaldırmak** için `kaldir_yo
 **E: hakkında:** Bekleyen 7 sektör, diskin okuyamadığı ve henüz yeniden atamadığı sektörlerdir. Olay günlüğünde de bu disk için 29.10.2026'da 3 adet `disk 7` ("bad block") kaydı var; bu kayıtlar olay anındaki disk numarası Partition/Diagnostic kaydıyla eşlenerek bulundu. E:'deki dosyalar okunurken bu sektörlere denk gelen dosyalarda okuma hatası çıkabilir. 197 artarsa ya da 5'e geçerse program KRİTİK uyarı verir.
 
 **SMR: kaynakla doğrulanamadı, güçlü olasılık.**
-- [HDDScan'in WD SMR listesi](https://hddscan.com/blog/2020/hdd-wd-smr.html) yalnız **[REDACTED]-??GX6S?** varyantını USB DM-SMR olarak listeliyor. Bizdeki **-[REDACTED]** varyantı listede yok.
-- **[REDACTED]** listede hiç yok.
+- [HDDScan'in WD SMR listesi](https://hddscan.com/blog/2020/hdd-wd-smr.html) yalnız belirli bir [REDACTED] varyantını USB DM-SMR olarak listeliyor; bizdeki varyant listede yok.
+- [REDACTED] serisi listede hiç yok.
 - İki disk de döner disk (HDD) olduğu halde SMART çıktısında **TRIM desteği** bildiriyor. Bu, sürücü yönetimli SMR (DM-SMR) disklerin tipik bir işaretidir, ama doğrudan kanıt değildir.
 
 ## Sınama (30.11.2026)
