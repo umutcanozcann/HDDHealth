@@ -1,0 +1,9 @@
+# .NET build artifacts
+[Bb]in/
+[Oo]bj/
+
+# Local release/installer packages and runtime data
+/dagitim/
+*.user
+*.suo
+*.log
