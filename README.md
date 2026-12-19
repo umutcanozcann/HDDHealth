@@ -60,4 +60,4 @@ kurulum/derle.ps1
 
 ## License
 
-The source is published as-is; no license file is included. It uses [smartmontools](https://www.smartmontools.org) 7.5 (`smartctl`), which is GPL-2.0-or-later — the installer ships smartmontools’ own license documents (`COPYING.txt`, `AUTHORS.txt`, `README.txt`).
+Proprietary — © HopeTech. All rights reserved. See [LICENSE](LICENSE): you may read the source and install and use the official release builds; copying, modification and redistribution require written permission. It uses [smartmontools](https://www.smartmontools.org) 7.5 (`smartctl`), which is GPL-2.0-or-later — the installer ships smartmontools’ own license documents (`COPYING.txt`, `AUTHORS.txt`, `README.txt`).
