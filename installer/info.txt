@@ -1,0 +1,18 @@
+﻿HDDHealth is a small program that watches the disks of this computer in the background.
+
+What it does
+ • Reads the SMART values of every disk every 15 minutes (reallocated / pending / uncorrectable sectors, temperature, NVMe wear and media errors).
+ • Watches the Windows event log for disk and file system errors (bad blocks, NTFS corruption, USB resets) and blue screens.
+ • Turns the tray icon yellow or red and shows a notification when a value gets worse.
+ • Does not wake sleeping hard disks. Only reads from the disks, never writes to them.
+ • Makes no network connections and sends no data anywhere.
+
+What the setup does
+ • Copies the program to "Program Files\HDDHealth" (including smartmontools 7.5 / smartctl).
+ • Adds the task "\HDDHealth\Measure" to Task Scheduler (SYSTEM account, every 15 minutes), because reading SMART needs administrator rights.
+ • Adds a startup entry, so the tray icon appears at every sign-in.
+ • Removes version 1.0.1 (DiskSaglik) if it is installed, and keeps a copy of its measurement history.
+
+Language: the program starts in English. Turkish can be selected in the program (tray icon > Language, or the button in the status window).
+
+To remove it: Settings > Apps > HDDHealth > Uninstall. The task, the startup entry and the measurement data are deleted too.

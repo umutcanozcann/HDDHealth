@@ -6,6 +6,8 @@ HDDHealth watches every attached drive — NVMe, SATA and USB — and tells you 
 
 ![Disk health status window](docs/img/status-window.png)
 
+*Status window with sample data.*
+
 ## Features
 
 - **Every drive at a glance** — NVMe, SATA, HDD and USB drives are listed with letter, model, serial, bus, size, rotation state, power-on hours, temperature and the key SMART attributes.
@@ -15,46 +17,59 @@ HDDHealth watches every attached drive — NVMe, SATA and USB — and tells you 
 - **Event-log watch** — disk (7/11/51/153/157/158), NTFS (55/98/137/140/141), USB storage, storahci/stornvme/UASPStor warnings, unexpected shutdowns (Kernel-Power 41) and blue screens (WER 1001) from the last 45 days, each mapped to the disk that was connected at the time.
 - **Colored tray icon** — green (good), yellow (caution), red (critical), gray (no data yet).
 - **Smart notifications** — a toast when a problem appears; clicking it or choosing “Acknowledge warnings” silences a group until the next change.
-- **History and reports** — every measurement is appended to `gecmis.tsv` (one row per drive), with a plain-text report (`--rapor`) and a PNG capture mode (`--goruntu`).
+- **History and reports** — every measurement is appended to `history.tsv` (one row per drive), with a plain-text report (`--report`) and a PNG capture mode (`--screenshot`).
 - **Sleep-safe** — spinning disks are queried with `-n standby`, so a sleeping HDD is never woken; it simply shows as “asleep” until it spins up.
+- **English and Turkish** — the program starts in English; Turkish can be selected in the tray menu (*Language*) or with the button in the status window, and the choice is saved. Logs and data files are always in English.
 - **Read-only and offline** — no disk is ever written to; the program makes no network connections.
 
-![Status window with tabs](docs/img/status-window-tabs.png)
+![The same window in Turkish](docs/img/status-window-tr.png)
+
+*The same window in Turkish, with the same sample data.*
 
 ## How it works
 
 | Part | How | Privilege | Role |
 |---|---|---|---|
-| Tray | `DiskSaglik.exe`, started at sign-in via HKCU `Run` | normal user | shows status, watches the event log, raises notifications |
-| Measurement | `DiskSaglik.exe --olc`, a Task Scheduler task | elevated (SYSTEM) | reads SMART via smartctl, updates `durum.json`, exits |
+| Tray | `HDDHealth.exe`, started at sign-in via the `Run` registry key | normal user | shows status, watches the event log, raises notifications |
+| Measurement | `HDDHealth.exe --measure`, a Task Scheduler task | elevated (SYSTEM) | reads SMART via smartctl, updates `status.json`, exits |
 
-SMART for USB/SATA drives needs administrator rights, so the reading runs as a scheduled task (every 15 minutes, 2 minutes after sign-in). The tray’s “Check now” triggers the same task. If the task is missing, the tray still measures NVMe disks and reports USB drives as “no permission”.
+SMART for USB/SATA drives needs administrator rights, so the reading runs as a scheduled task (every 15 minutes, first 2 minutes after the computer starts). The tray’s “Check now” triggers the same task. If the task is missing, a portable copy still measures the disks it can open without elevation (usually NVMe) and reports the others as “no permission”; an installed copy asks to be reinstalled.
 
 ## Install
 
-1. Download `DiskSaglik_Kurulum_1.0.1.exe` from the [releases](../../releases) page.
+1. Download `HDDHealth_Setup_1.1.0.exe` from the [releases](../../releases) page.
 2. Run it — it asks for administrator (UAC) permission.
-3. The installer copies the program to `C:\Program Files\DiskSaglik`, registers the measurement task, adds the tray entry and starts the monitor.
+3. The installer copies the program to `C:\Program Files\HDDHealth`, registers the measurement task, adds the tray entry and starts the monitor.
 
 The program is not code-signed, so Windows SmartScreen may warn on first run: **More info → Run anyway**.
 
 Requirements: Windows 10 1809 or later (x64). The release bundles smartmontools 7.5 (`smartctl.exe`), so nothing else needs to be installed.
 
+Version 1.0.1 was called DiskSaglik and was Turkish only. The new installer removes it and keeps a copy of its measurement history (`history-1.0.1.tsv`).
+
 ## Build from source
 
-```powershell
-# publish (needs the .NET 9 SDK)
-dotnet publish DiskSaglik/DiskSaglik.csproj -c Release -r win-x64 --self-contained true -o kurulum/paket/app
+Needs the .NET 9 SDK, Inno Setup 7 and an extracted smartmontools 7.5 (folders `bin` and `doc`).
 
-# installer (needs Inno Setup 7 and smartmontools 7.5 on PATH)
-kurulum/derle.ps1
+```powershell
+installer/build.ps1 -Smartmontools C:\path\to\smartmontools
 ```
 
-`derle.ps1` also runs a personal-data check on the package so no local paths or user names leak into the build.
+The script publishes the program, adds `smartctl`, checks that no local path or user name is in the package, and writes `dist/HDDHealth_Setup_<version>.exe`.
+
+## Command line
+
+| Option | Does |
+|---|---|
+| `--window` | starts the tray with the status window open |
+| `--measure` | one SMART measurement, then exits |
+| `--report` | writes `report.txt`, then exits |
+| `--screenshot file.png [--tab 0\|1\|2] [--no-events]` | draws the status window to a PNG |
+| `--lang en\|tr` | language for `--report` and `--screenshot` |
 
 ## Data and limits
 
-- Data lives in `C:\ProgramData\DiskSaglik` (measurements) and `%LOCALAPPDATA%\DiskSaglik` (acknowledgements, event log); see `BENIOKU.md` for the full layout.
+- Data lives in `C:\ProgramData\HDDHealth` (measurements) and `%LOCALAPPDATA%\HDDHealth` (language, acknowledgements, event records); see `installer/README.txt`.
 - USB flash drives mostly report no SMART; they are watched through the event log only.
 - “Good” SMART never means a disk can’t fail — keep backups.
 

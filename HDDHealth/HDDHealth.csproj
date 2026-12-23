@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -6,17 +6,17 @@
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyName>DiskSaglik</AssemblyName>
-    <RootNamespace>DiskSaglik</RootNamespace>
-    <Version>1.0.1</Version>
+    <AssemblyName>HDDHealth</AssemblyName>
+    <RootNamespace>HDDHealth</RootNamespace>
+    <Version>1.1.0</Version>
     <InvariantGlobalization>false</InvariantGlobalization>
-    <SatelliteResourceLanguages>tr</SatelliteResourceLanguages>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>app.ico</ApplicationIcon>
-    <Product>DiskSaglik</Product>
-    <Description>Disk sağlığı (SMART) ve disk olay günlüğü izleyicisi</Description>
-    <Copyright>smartmontools GPLv2 ile birlikte dağıtılır</Copyright>
+    <Product>HDDHealth</Product>
+    <Description>Disk health (SMART) and disk event log monitor</Description>
+    <Copyright>Copyright (c) 2026 Umut Can ÖZCAN (HopeTech)</Copyright>
     <ServerGarbageCollection>false</ServerGarbageCollection>
     <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
     <TieredPGO>true</TieredPGO>

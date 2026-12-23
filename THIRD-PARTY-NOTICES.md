@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-HDDHealth (DiskSağlık) is proprietary software of HopeTech (see LICENSE). It includes or uses the third-party components below, which remain under their own licenses.
+HDDHealth is proprietary software of HopeTech (see LICENSE). It includes or uses the third-party components below, which remain under their own licenses.
 
 ## .NET runtime — MIT
 
@@ -36,6 +36,6 @@ SOFTWARE.
 
 ## smartmontools 7.5 (smartctl) — GPL-2.0-or-later
 
-- **What:** `smartctl.exe` and `drivedb.h`, shipped in the installer as a separate program that DiskSağlık runs to read SMART data. It is not linked into DiskSağlık.
+- **What:** `smartctl.exe` and `drivedb.h`, shipped in the installer as a separate program that HDDHealth runs to read SMART data. It is not linked into HDDHealth.
 - **License documents:** `COPYING.txt`, `AUTHORS.txt` and `README.txt` are installed with it (`smartmontools\doc`).
 - **Corresponding source:** the smartmontools 7.5 source archive is attached to every HDDHealth release that ships it; upstream: https://www.smartmontools.org and https://github.com/smartmontools/smartmontools

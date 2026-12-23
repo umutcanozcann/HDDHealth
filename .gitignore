@@ -2,9 +2,12 @@
 [Bb]in/
 [Oo]bj/
 
-# Local release/installer packages and runtime data
-/dagitim/
-/kurulum/paket/
+# Local release/installer packages, notes and runtime data
+/dist/
+/installer/package/
+/installer/test_*.txt
+/local_notes/
+*.flag
 *.user
 *.suo
 *.log
