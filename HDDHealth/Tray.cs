@@ -24,7 +24,7 @@ sealed class Tray : ApplicationContext
     string _lastEventError = "";
     StatusForm? _form;
 
-    public Tray(bool openWindow = false)
+    public Tray(EventWaitHandle show, bool openWindow = false)
     {
         Paths.Prepare();
         int iconSize = Math.Max(16, SystemInformation.SmallIconSize.Width);
@@ -52,6 +52,12 @@ sealed class Tray : ApplicationContext
         Log.Write("tray", $"started (admin={Privilege.IsAdmin()})");
         BuildMenu();
         if (openWindow) OpenWindow();
+        // The menu's handle is created here, on the UI thread, so that the signal can be handed over to it
+        _ = _menu.Handle;
+        ThreadPool.RegisterWaitForSingleObject(show, (_, _) =>
+        {
+            try { _menu.BeginInvoke(OpenWindow); } catch (InvalidOperationException) { }
+        }, null, Timeout.Infinite, executeOnlyOnce: false);
         _ = OnTick();
     }
 

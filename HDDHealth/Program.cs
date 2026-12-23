@@ -4,6 +4,9 @@ namespace HDDHealth;
 
 static class Program
 {
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    static extern bool AllowSetForegroundWindow(int processId);
+
     /// <summary>
     /// HDDHealth.exe            → system tray (normal rights)
     /// HDDHealth.exe --window    → tray, with the status window open
@@ -80,9 +83,16 @@ static class Program
         }
 
         using var single = new Mutex(true, Paths.Installed ? @"Local\HDDHealth_Tray_Installed" : @"Local\HDDHealth_Tray", out bool first);
-        if (!first) return 0;
+        // Starting the program again (Start menu) opens the window of the copy that is already running.
+        using var show = new EventWaitHandle(false, EventResetMode.AutoReset, Paths.Installed ? @"Local\HDDHealth_Show_Installed" : @"Local\HDDHealth_Show");
+        if (!first)
+        {
+            AllowSetForegroundWindow(-1); // lets the running copy come to the front
+            show.Set();
+            return 0;
+        }
         ApplicationConfiguration.Initialize();
-        Application.Run(new Tray(openWindow: Has("--window")));
+        Application.Run(new Tray(show, openWindow: Has("--window")));
         return 0;
     }
 }

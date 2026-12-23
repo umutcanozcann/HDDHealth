@@ -52,7 +52,7 @@ Name: "{autoprograms}\HDDHealth - Read me"; Filename: "{app}\README.txt"
 Root: HKLM; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "HDDHealth"; ValueData: """{app}\HDDHealth.exe"""; Flags: uninsdeletevalue
 
 [Run]
-Filename: "{app}\HDDHealth.exe"; Description: "Start HDDHealth now"; Flags: postinstall nowait runasoriginaluser skipifsilent
+Filename: "{app}\HDDHealth.exe"; Parameters: "--window"; Description: "Start HDDHealth now"; Flags: postinstall nowait runasoriginaluser skipifsilent
 Filename: "{app}\README.txt"; Description: "Open the read-me file"; Flags: postinstall shellexec runasoriginaluser skipifsilent unchecked
 
 [UninstallRun]
