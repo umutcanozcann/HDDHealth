@@ -76,3 +76,5 @@ The script publishes the program, adds `smartctl`, checks that no local path or 
 ## License
 
 Proprietary — © HopeTech. All rights reserved. See [LICENSE](LICENSE): you may read the source and install and use the official release builds; copying, modification and redistribution require written permission. It uses [smartmontools](https://www.smartmontools.org) 7.5 (`smartctl`), which is GPL-2.0-or-later — the installer ships smartmontools’ own license documents (`COPYING.txt`, `AUTHORS.txt`, `README.txt`).
+
+Third-party components and their licenses are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
